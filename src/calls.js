@@ -1,0 +1,61 @@
+// Guion de las llamadas de ejemplo. Los tiempos de cada frase están en timings.json, en el mismo orden.
+export default {
+  es: [
+    { name: 'Reserva hecha', events: [
+      ['agent', 'Casa Albar, buenos días. ¿En qué le puedo ayudar?'],
+      ['caller', 'Quería mesa para tres, hoy a las dos y media.'],
+      ['system', 'Consulta la disponibilidad en el sistema de reservas'],
+      ['agent', 'Tengo mesa a las dos y media. ¿A qué nombre la pongo?'],
+      ['caller', 'Beatriz Soto.'],
+      ['system', 'Guarda la reserva y envía el SMS'],
+      ['agent', 'Hecho, Beatriz. Le llega un mensaje con los datos.'],
+    ] },
+    { name: 'El sistema no responde', events: [
+      ['agent', 'Casa Albar, buenos días. ¿En qué le puedo ayudar?'],
+      ['caller', 'Mesa para cinco, mañana a las nueve de la noche.'],
+      ['warn', 'El sistema de reservas no contesta'],
+      ['agent', 'No consigo cerrarla ahora mismo. ¿Me dice su nombre y le llaman?'],
+      ['caller', 'Raquel Peña.'],
+      ['system', 'Deja el recado y avisa al restaurante'],
+      ['agent', 'Apuntado, Raquel. Le llaman para confirmarla.'],
+    ] },
+    { name: 'Pasa a una persona', events: [
+      ['agent', 'Casa Albar, buenos días. ¿En qué le puedo ayudar?'],
+      ['caller', 'Soy de Frutas Duero, es por el pedido de mañana.'],
+      ['system', 'No es una reserva: aplica la norma del local'],
+      ['agent', 'Le paso con el restaurante. No cuelgue, por favor.'],
+      ['caller', 'Perfecto, gracias.'],
+      ['system', 'Transfiere la llamada por el gateway SIP'],
+      ['system', 'Guarda la transcripción en el portal'],
+    ] },
+  ],
+  en: [
+    { name: 'Table booked', events: [
+      ['agent', 'Casa Albar, good morning. How can I help?'],
+      ['caller', 'A table for three, today at half past two.'],
+      ['system', 'Checks availability in the booking system'],
+      ['agent', 'I have a table at half past two. What name is it under?'],
+      ['caller', 'Beatriz Soto.'],
+      ['system', 'Saves the booking and sends the SMS'],
+      ['agent', 'All set, Beatriz. You will get a text with the details.'],
+    ] },
+    { name: 'Booking system down', events: [
+      ['agent', 'Casa Albar, good morning. How can I help?'],
+      ['caller', 'A table for five, tomorrow at nine in the evening.'],
+      ['warn', 'The booking system does not answer'],
+      ['agent', 'I can’t confirm it right now. Can I take your name so they call you back?'],
+      ['caller', 'Raquel Peña.'],
+      ['system', 'Leaves a message and alerts the restaurant'],
+      ['agent', 'Noted, Raquel. They will call you to confirm.'],
+    ] },
+    { name: 'Handed to a person', events: [
+      ['agent', 'Casa Albar, good morning. How can I help?'],
+      ['caller', 'This is Frutas Duero, about tomorrow’s delivery.'],
+      ['system', 'Not a booking: applies the restaurant’s rule'],
+      ['agent', 'I’ll put you through to the restaurant. Please hold.'],
+      ['caller', 'Great, thanks.'],
+      ['system', 'Transfers the call through the SIP gateway'],
+      ['system', 'Saves the transcript in the portal'],
+    ] },
+  ],
+}

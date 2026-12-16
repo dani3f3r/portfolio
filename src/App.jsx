@@ -1,53 +1,184 @@
-import './App.css'
-import { Toaster } from "@/components/ui/toaster"
-import { pagesConfig } from './pages.config'
-import { HashRouter as Router, Route, Routes } from 'react-router-dom';
-import PageNotFound from './lib/PageNotFound';
+import { useEffect, useState } from 'react'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import content from './content.js'
+import flows from './flows.js'
+import Call from './Call.jsx'
+import Flow from './Flow.jsx'
+import Segmented from './Segmented.jsx'
 
-const { Pages, Layout, mainPage } = pagesConfig;
-const mainPageKey = mainPage ?? Object.keys(Pages)[0];
-const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
+const BASE = import.meta.env.BASE_URL
+const DEMO = `${BASE}demo-bookybot/index.html`
+const CV = { es: `${BASE}docs/cv-daniel-fernandez-es.pdf`, en: `${BASE}docs/cv-daniel-fernandez-en.pdf` }
+const LINKEDIN = 'https://www.linkedin.com/in/daniel-fern%C3%A1ndez-n%C3%BA%C3%B1ez-50b994185'
+const GITHUB = 'https://github.com/dani3f3r'
+const EMAIL = 'danifernandezjs@gmail.com'
+// Troceado para que no lo recojan los robots que leen el código de la página
+const PHONE = ['+34', '640', '674', '393']
+const LANGS = ['es', 'en']
 
-const LayoutWrapper = ({ children, currentPageName }) => Layout ?
-  <Layout currentPageName={currentPageName}>{children}</Layout>
-  : <>{children}</>;
+function initialLang() {
+  const q = new URLSearchParams(window.location.search).get('lang')
+  if (LANGS.includes(q)) return q
+  try {
+    const saved = localStorage.getItem('lang')
+    if (LANGS.includes(saved)) return saved
+  } catch { /* sin almacenamiento */ }
+  return navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en'
+}
 
-const AppRoutes = () => (
-  <Routes>
-    <Route
-      path="/"
-      element={
-        <LayoutWrapper currentPageName={mainPageKey}>
-          <MainPage />
-        </LayoutWrapper>
-      }
-    />
-    {Object.entries(Pages).map(([path, Page]) => (
-      <Route
-        key={path}
-        path={`/${path}`}
-        element={
-          <LayoutWrapper currentPageName={path}>
-            <Page />
-          </LayoutWrapper>
-        }
-      />
-    ))}
-    <Route path="*" element={<PageNotFound />} />
-  </Routes>
-);
+function Phone({ label }) {
+  const [open, setOpen] = useState(false)
+  return open
+    ? <a className="btn" href={`tel:${PHONE.join('')}`}>{PHONE.join(' ')}</a>
+    : <button type="button" className="btn" onClick={() => setOpen(true)}>{label}</button>
+}
 
+const Out = ({ href, children, note, className }) => (
+  <a href={href} target="_blank" rel="noreferrer" className={className}>{children}<span className="sr"> {note}</span></a>
+)
 
-function App() {
-
+// Un solo proyecto, un solo bloque: las pestañas evitan que ocupe media página
+function BookyBot({ t, lang, flow }) {
+  const b = t.booky
+  const [tab, setTab] = useState(0)
+  const shot = ['llamadas', 'bodega'][tab]
   return (
-    <>
-      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <AppRoutes />
-      </Router>
-      <Toaster />
-    </>
+    <article className="feature">
+      <header>
+        <div><h3>{b.title}</h3><p className="what">{b.sub}</p><span className="tag">{b.state}</span></div>
+        <p>{b.intro}</p>
+      </header>
+      <Segmented label={b.tabsLabel} options={b.tabs} value={tab} onChange={setTab} />
+      <p className="say">{b.notes[tab]}</p>
+      {shot && (
+        <>
+          <div className="stage">
+            <AnimatePresence initial={false}>
+              <motion.div key={shot} className="pair" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }}>
+                <img className="desk" src={`${BASE}shots/${shot}.webp`} width="1800" height="1125" alt={`${b.alt[0]}: ${b.tabs[tab]}`} loading="lazy" />
+                <img className="phone" src={`${BASE}shots/${shot}-movil.webp`} width="600" height="1298" alt={`${b.alt[1]}: ${b.tabs[tab]}`} loading="lazy" />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <div className="actions"><Out className="btn primary" href={DEMO} note={t.newTab}>{b.demo}</Out><span className="quiet">{b.demoNote}</span></div>
+        </>
+      )}
+      {tab === 2 && <Call c={t.call} lang={lang} />}
+      {tab === 3 && <Flow key={lang} flow={flow} t={t.flow} />}
+    </article>
   )
 }
 
-export default App
+export default function App() {
+  const [lang, setLang] = useState(initialLang)
+  const [wf, setWf] = useState(0)
+  const t = content[lang]
+  const f = flows[lang]
+
+  useEffect(() => { document.documentElement.lang = lang }, [lang])
+  const pick = (i) => {
+    setLang(LANGS[i])
+    try { localStorage.setItem('lang', LANGS[i]) } catch { /* sin almacenamiento */ }
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <header className="nav">
+        <div className="wrap">
+          <a className="brand" href="#top">Daniel Fernández</a>
+          <nav>{t.nav.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}</nav>
+          <Segmented className="lang" label="Idioma / Language" options={['ES', 'EN']} value={LANGS.indexOf(lang)} onChange={pick} />
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="hero wrap">
+          <div>
+            <p className="role">{t.hero.role}</p>
+            <h1><span>{t.hero.title[0]}</span> {t.hero.title[1]}</h1>
+            <p className="lede">{t.hero.sub}</p>
+            <div className="actions">
+              <a className="btn primary" href="#n8n">{t.hero.cta}</a>
+              <a className="btn" href={CV[lang]} download>{t.hero.cv}</a>
+            </div>
+          </div>
+          <figure>
+            <img src={`${BASE}assets/daniel.webp`} width="880" height="1100" alt={t.hero.alt} />
+            <figcaption>{t.hero.now}</figcaption>
+          </figure>
+        </section>
+
+        <section id="n8n" className="wrap block">
+          <p className="role">n8n</p>
+          <h2>{t.n8n.title}</h2>
+          <p className="lede">{t.n8n.intro}</p>
+          <div className="bar"><Segmented label={t.n8n.pick} options={f.n8n.map((x) => x.name)} value={wf} onChange={setWf} /></div>
+          <p className="say">{f.n8n[wf].about}</p>
+          <Flow key={`${lang}${wf}`} flow={f.n8n[wf]} t={t.flow} />
+          <h3 className="sub">{t.n8n.rulesTitle}</h3>
+          <ul className="rules">{t.n8n.rules.map(([n, d]) => <li key={n}><strong>{n}</strong><p>{d}</p></li>)}</ul>
+        </section>
+
+        <section id="work" className="wrap block">
+          <h2>{t.work.title}</h2>
+          <BookyBot t={t} lang={lang} flow={f.booky} />
+          <div className="cases">
+            {t.work.items.map((c) => (
+              <article key={c.title}>
+                <header><h3>{c.title}</h3><span className="tag">{c.state}</span></header>
+                <div><h4>{t.work.labels[0]}</h4><p>{c.problem}</p></div>
+                <div><h4>{t.work.labels[1]}</h4><p>{c.built}</p><p className="stack">{c.stack}</p></div>
+              </article>
+            ))}
+          </div>
+          <p className="say">{t.work.more}</p>
+        </section>
+
+        <section id="method" className="method">
+          <div className="wrap">
+            <h2>{t.method.title}</h2>
+            <p className="lede">{t.method.intro}</p>
+            <ol className="steps">
+              {t.method.steps.map(([n, d, x]) => <li key={n}><h3>{n}</h3><p>{d}</p><div className="proof"><strong>{t.method.practice}</strong><p>{x}</p></div></li>)}
+            </ol>
+            <h3 className="sub">{t.method.bugsTitle}</h3>
+            <div className="bugs">{t.method.bugs.map(([n, d]) => <div key={n}><h4>{n}</h4><p>{d}</p></div>)}</div>
+          </div>
+        </section>
+
+        <section id="path" className="wrap block">
+          <h2>{t.path.title}</h2>
+          <p className="lede">{t.path.text}</p>
+          <div className="about">
+            <div className="uni"><p className="role">{t.path.uni[0]}</p><h3>{t.path.uni[1]}</h3><p>{t.path.uni[2]}</p></div>
+            <div>
+              <ul className="rows">{t.path.jobs.map(([d, r, w, x]) => <li key={r}><span>{d}</span><div><strong>{r}</strong> · {w}<p>{x}</p></div></li>)}</ul>
+              <p className="quiet">{t.path.edu}</p>
+            </div>
+          </div>
+          <h3 className="sub">{t.path.skillsTitle}</h3>
+          <dl className="skills">{t.path.skills.map(([n, d]) => <div key={n}><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
+        </section>
+
+        <section id="contact" className="contact">
+          <div className="wrap">
+            <h2>{t.contact.title}</h2>
+            <p className="lede">{t.contact.sub}</p>
+            <div className="actions">
+              <a className="btn primary" href={`mailto:${EMAIL}`}>{t.contact.email}</a>
+              <Phone label={t.contact.phone} />
+            </div>
+            <p className="links">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <Out href={LINKEDIN} note={t.newTab}>LinkedIn</Out>
+              <Out href={GITHUB} note={t.newTab}>GitHub</Out>
+              <a href={CV.es} download>{t.contact.cvEs}</a>
+              <a href={CV.en} download>{t.contact.cvEn}</a>
+            </p>
+            <p className="quiet">{t.contact.github}</p>
+          </div>
+        </section>
+      </main>
+    </MotionConfig>
+  )
+}
