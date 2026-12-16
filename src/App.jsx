@@ -9,7 +9,7 @@ import Segmented from './Segmented.jsx'
 const BASE = import.meta.env.BASE_URL
 const DEMO = `${BASE}demo-bookybot/index.html`
 const CV = { es: `${BASE}docs/cv-daniel-fernandez-es.pdf`, en: `${BASE}docs/cv-daniel-fernandez-en.pdf` }
-const LINKEDIN = 'https://www.linkedin.com/in/daniel-fern%C3%A1ndez-n%C3%BA%C3%B1ez-50b994185'
+const LINKEDIN = 'https://www.linkedin.com/in/daniel-fern%C3%A1ndez-n%C3%BA%C3%B1ez'
 const GITHUB = 'https://github.com/dani3f3r'
 const EMAIL = 'danifernandezjs@gmail.com'
 // Troceado para que no lo recojan los robots que leen el código de la página
