@@ -14,11 +14,11 @@ const es = {
     sub: 'Un agente de voz para restaurantes',
     state: 'En producción',
     intro: 'Es el proyecto del que más orgulloso estoy. Atiende las llamadas, deja hechas las reservas y lo muestra todo en un portal para el restaurante. Lo he diseñado y desarrollado yo.',
-    tabs: ['El portal', 'Para bodegas', 'Una llamada', 'Por dentro'],
+    tabs: ['El portal', 'Datos', 'Una llamada', 'Por dentro'],
     tabsLabel: 'Qué ver de BookyBot',
     notes: [
       'Cada llamada queda guardada con su transcripción, y lo que necesita atención aparece primero. Funciona igual de bien en el móvil y en el ordenador.',
-      'El mismo portal, adaptado a una bodega. Cambian los colores, las palabras y lo que ofrece; la forma de usarlo es la misma.',
+      'Cuántas llamadas atiende el agente, cómo acaba cada una y cuáles se quedaron sin respuesta, por semana, mes o año.',
       'Puedes llamar a la demo o ver paso a paso cómo va una conversación.',
       'Pulsa «Ejecutar» para seguir una llamada de principio a fin, o toca cualquier pieza para ver de qué se encarga.',
     ],
@@ -30,8 +30,8 @@ const es = {
   flow: { run: 'Ejecutar', stop: 'Parar' },
   n8n: {
     title: 'Automatizo lo que hoy se hace a mano.',
-    intro: 'Uso n8n a diario para conectar sistemas y quitar tareas repetitivas. Estos tres flujos son versiones simplificadas de proyectos en los que he trabajado.',
-    pick: 'Elige un flujo',
+    intro: 'Uso n8n a diario para conectar sistemas y quitar tareas repetitivas. Estos son tres flujos reales, reducidos a sus piezas clave.',
+    pick: 'Elige un flujo', hard: 'Lo difícil',
     rulesTitle: 'Lo que cuido en cada flujo',
     rules: [
       ['La IA conversa, el código comprueba', 'El modelo entiende lo que pide la persona. Antes de guardar nada, el código revisa que los datos estén bien.'],
@@ -120,11 +120,11 @@ const en = {
     sub: 'A voice agent for restaurants',
     state: 'In production',
     intro: 'This is the project I’m proudest of. It answers calls, makes the bookings and shows everything in a portal for the restaurant. I designed and developed it myself.',
-    tabs: ['The portal', 'For wineries', 'A call', 'Inside'],
+    tabs: ['The portal', 'Stats', 'A call', 'Inside'],
     tabsLabel: 'What to see of BookyBot',
     notes: [
       'Every call is saved with its transcript, and anything that needs attention comes first. It works just as well on a phone as on a computer.',
-      'The same portal, adapted to a winery. The colours, the wording and what it offers change; the way you use it does not.',
+      'How many calls the agent handles, how each one ends and which ones went unanswered, by week, month or year.',
       'You can call the demo, or see step by step how a conversation goes.',
       'Press “Run” to follow a call from start to finish, or tap any piece to see what it takes care of.',
     ],
@@ -136,8 +136,8 @@ const en = {
   flow: { run: 'Run', stop: 'Stop' },
   n8n: {
     title: 'I automate what is still done by hand.',
-    intro: 'I use n8n every day to connect systems and take repetitive tasks off people’s hands. These three workflows are simplified versions of projects I have worked on.',
-    pick: 'Choose a workflow',
+    intro: 'I use n8n every day to connect systems and take repetitive tasks off people’s hands. These are three real workflows, reduced to their key pieces.',
+    pick: 'Choose a workflow', hard: 'The hard part',
     rulesTitle: 'What I look after in every workflow',
     rules: [
       ['AI talks, code checks', 'The model understands what the person is asking for. Before anything is saved, code makes sure the data is right.'],

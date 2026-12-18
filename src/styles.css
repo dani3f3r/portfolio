@@ -147,6 +147,12 @@ h4 { font-size: 1rem; line-height: 1.4; }
 .info .txt { display: none; }
 .run { min-width: 7rem; }
 
+/* Lo difícil de cada flujo: visible sin pulsar nada */
+.hard { margin-top: 1.5rem; }
+.hard h3 { font-size: .875rem; font-weight: 600; letter-spacing: .02em; color: var(--accent); }
+.hard ul { display: grid; gap: .6rem; margin-top: .7rem; }
+.hard li { position: relative; padding-left: 1.4rem; font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.hard li::before { content: ''; position: absolute; left: 0; top: .5em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); }
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 2rem; margin-top: 1.75rem; }
 .rules p, .steps p, .bugs p { margin-top: .4rem; color: var(--soft); }
 
@@ -206,6 +212,7 @@ h4 { font-size: 1rem; line-height: 1.4; }
   .steps li { grid-template-columns: .85fr 1.15fr 1.15fr; }
   .about { grid-template-columns: 1fr 1.3fr; }
   .rows li { grid-template-columns: 7rem 1fr; }
+  .hard ul { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 }
 @media (min-width: 60rem) {
   .canvas { position: relative; height: 24rem; }
@@ -232,9 +239,11 @@ h4 { font-size: 1rem; line-height: 1.4; }
   .dial .btn { width: 100%; }
   .wave { height: 3.75rem; }
   .bars i:nth-child(even) { display: none; }
-  .stage { aspect-ratio: 1800 / 1500; }
-  .desk { width: 100%; }
-  .phone { width: 34%; }
+  /* En el móvil la captura de ordenador no se lee: se enseña solo la del móvil, a buen tamaño */
+  .stage { aspect-ratio: 600 / 1298; width: min(100%, 17rem); margin-inline: auto; }
+  .desk { display: none; }
+  .phone { left: 0; width: 100%; border-radius: 30px; box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--deep) 45%, transparent), 0 0 0 6px var(--ink); }
+  .hero figure { max-width: 17rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

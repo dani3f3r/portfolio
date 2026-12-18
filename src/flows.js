@@ -20,8 +20,25 @@ export default {
     },
     n8n: [
       {
+        name: 'Cita médica por voz',
+        about: 'El agente de voz está hablando con un paciente y necesita una cita. n8n la consigue en un sistema SOAP mientras la conversación sigue.',
+        hard: ['Responde en plena llamada, donde cada segundo de espera se oye.', 'Habla SOAP y XML con el programa de gestión de la clínica.', 'Si otro paciente se lleva el hueco, prueba el siguiente sin que se note.'],
+        nodes: [
+          n(0, 1, 'phone', 'Petición del agente', 'Webhook', 'El agente de voz llama al flujo en mitad de la conversación. Aquí cada segundo se oye.'),
+          n(1, 1, 'sub', 'Token', 'Subflujo', 'Un flujo aparte genera las credenciales. Lo comparten todos los demás, así que se mantiene en un solo sitio.'),
+          n(1, 2, 'clock', 'Precarga', 'Cron diario', 'Cada madrugada deja los médicos disponibles en caché, para que la primera llamada no espere.'),
+          n(2, 1, 'code', 'Elegir hueco', 'Code · caché', 'Cruza médicos, días y horas libres, y prepara varias opciones.'),
+          n(3, 1, 'web', 'Pedir la cita', 'SOAP · XML', 'Habla con el programa de gestión de la clínica en su propio idioma.'),
+          n(4, 0, 'loop', 'Reintentar', 'Siguiente hueco', 'Si alguien se ha adelantado, prueba con el siguiente sin que el paciente lo note.'),
+          n(5, 1, 'phone', 'Responder', 'Respond to Webhook', 'Devuelve una frase clara. Si hay un error, también: el agente siempre sabe qué decir.'),
+        ],
+        edges: [[0, 1], [1, 3], [2, 3, 1], [3, 4], [4, 5], [5, 6], [4, 6]],
+        path: [0, 1, 3, 4, 5, 6],
+      },
+      {
         name: 'Pedido por WhatsApp',
         about: 'Un cliente pide como habla, por texto o en un audio, y el pedido acaba registrado sin que nadie lo copie.',
+        hard: ['Entiende audios y frases libres, y no confunde los productos del catálogo.', 'El modelo propone y el código valida: nada llega al ERP sin comprobarse.', 'Solo graba el pedido cuando el cliente ha confirmado el resumen.'],
         nodes: [
           n(0, 1, 'chat', 'Mensaje', 'WhatsApp Trigger', 'Entra un mensaje del cliente y el flujo arranca.'),
           n(1, 1, 'branch', '¿Texto o audio?', 'Switch', 'Cada tipo de mensaje sigue su camino. Si llega algo que no se admite, se avisa al cliente.'),
@@ -39,6 +56,7 @@ export default {
       {
         name: 'Respuestas a una campaña',
         about: 'La gente contesta a una campaña de WhatsApp. El flujo atiende, respeta las bajas y avisa al comercial solo cuando hay interés.',
+        hard: ['Las bajas se atienden antes que la IA: nunca dependen de un modelo.', 'Los horarios y festivos los calcula el código, no el modelo.', 'El comercial recibe a cada interesado una sola vez y con su ficha completa.'],
         nodes: [
           n(0, 1, 'chat', 'Respuesta', 'WhatsApp Trigger', 'Alguien contesta a la campaña.'),
           n(1, 1, 'branch', '¿Pide la baja?', 'Code · IF', 'Es lo primero que se mira, antes de que intervenga la IA. Una baja nunca depende de un modelo.'),
@@ -50,21 +68,6 @@ export default {
           n(5, 2, 'data', 'Cerrar', 'Sheets · WhatsApp', 'Se guarda el resultado y se despide con educación.'),
         ],
         edges: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 6], [5, 7]],
-        path: [0, 1, 3, 4, 5, 6],
-      },
-      {
-        name: 'Cita médica por voz',
-        about: 'El agente de voz está hablando con un paciente y necesita una cita. n8n la consigue en un sistema SOAP mientras la conversación sigue.',
-        nodes: [
-          n(0, 1, 'phone', 'Petición del agente', 'Webhook', 'El agente de voz llama al flujo en mitad de la conversación. Aquí cada segundo se oye.'),
-          n(1, 1, 'sub', 'Token', 'Subflujo', 'Un flujo aparte genera las credenciales. Lo comparten todos los demás, así que se mantiene en un solo sitio.'),
-          n(1, 2, 'clock', 'Precarga', 'Cron diario', 'Cada madrugada deja los médicos disponibles en caché, para que la primera llamada no espere.'),
-          n(2, 1, 'code', 'Elegir hueco', 'Code · caché', 'Cruza médicos, días y horas libres, y prepara varias opciones.'),
-          n(3, 1, 'web', 'Pedir la cita', 'SOAP · XML', 'Habla con el programa de gestión de la clínica en su propio idioma.'),
-          n(4, 0, 'loop', 'Reintentar', 'Siguiente hueco', 'Si alguien se ha adelantado, prueba con el siguiente sin que el paciente lo note.'),
-          n(5, 1, 'phone', 'Responder', 'Respond to Webhook', 'Devuelve una frase clara. Si hay un error, también: el agente siempre sabe qué decir.'),
-        ],
-        edges: [[0, 1], [1, 3], [2, 3, 1], [3, 4], [4, 5], [5, 6], [4, 6]],
         path: [0, 1, 3, 4, 5, 6],
       },
     ],
@@ -87,8 +90,25 @@ export default {
     },
     n8n: [
       {
+        name: 'Medical appointment by voice',
+        about: 'The voice agent is talking to a patient and needs an appointment. n8n gets it from a SOAP system while the conversation goes on.',
+        hard: ['It answers mid-call, where every second of waiting can be heard.', 'It speaks SOAP and XML with the clinic’s management software.', 'If another patient takes the slot, it tries the next one without anyone noticing.'],
+        nodes: [
+          n(0, 1, 'phone', 'Agent request', 'Webhook', 'The voice agent calls the workflow mid-conversation. Here, every second can be heard.'),
+          n(1, 1, 'sub', 'Token', 'Sub-workflow', 'A separate workflow creates the credentials. All the others share it, so it is maintained in one place.'),
+          n(1, 2, 'clock', 'Preload', 'Daily cron', 'Every night it caches the available doctors, so the first call does not wait.'),
+          n(2, 1, 'code', 'Pick a slot', 'Code · cache', 'Crosses doctors, days and free times, and prepares several options.'),
+          n(3, 1, 'web', 'Book it', 'SOAP · XML', 'Talks to the clinic’s management software in its own language.'),
+          n(4, 0, 'loop', 'Retry', 'Next slot', 'If someone got there first, it tries the next one without the patient noticing.'),
+          n(5, 1, 'phone', 'Answer', 'Respond to Webhook', 'Returns a clear sentence. Errors too: the agent always knows what to say.'),
+        ],
+        edges: [[0, 1], [1, 3], [2, 3, 1], [3, 4], [4, 5], [5, 6], [4, 6]],
+        path: [0, 1, 3, 4, 5, 6],
+      },
+      {
         name: 'WhatsApp order',
         about: 'A customer orders the way they speak, by text or voice note, and the order ends up registered without anyone copying it.',
+        hard: ['It understands voice notes and free-form messages without mixing up catalogue products.', 'The model proposes and the code checks: nothing reaches the ERP unchecked.', 'It only saves the order once the customer has confirmed the summary.'],
         nodes: [
           n(0, 1, 'chat', 'Message', 'WhatsApp Trigger', 'A customer message comes in and starts the workflow.'),
           n(1, 1, 'branch', 'Text or audio?', 'Switch', 'Each kind of message takes its own path. If it is not supported, the customer is told.'),
@@ -106,6 +126,7 @@ export default {
       {
         name: 'Campaign replies',
         about: 'People reply to a WhatsApp campaign. The workflow answers, respects opt-outs and alerts sales only when there is interest.',
+        hard: ['Opt-outs are handled before the AI: they never depend on a model.', 'Opening hours and holidays are worked out by code, not by the model.', 'Sales get each interested person once, with the full record.'],
         nodes: [
           n(0, 1, 'chat', 'Reply', 'WhatsApp Trigger', 'Someone replies to the campaign.'),
           n(1, 1, 'branch', 'Opting out?', 'Code · IF', 'This is checked first, before any AI is involved. An opt-out never depends on a model.'),
@@ -117,21 +138,6 @@ export default {
           n(5, 2, 'data', 'Close', 'Sheets · WhatsApp', 'The result is saved and the chat ends politely.'),
         ],
         edges: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 6], [5, 7]],
-        path: [0, 1, 3, 4, 5, 6],
-      },
-      {
-        name: 'Medical appointment by voice',
-        about: 'The voice agent is talking to a patient and needs an appointment. n8n gets it from a SOAP system while the conversation goes on.',
-        nodes: [
-          n(0, 1, 'phone', 'Agent request', 'Webhook', 'The voice agent calls the workflow mid-conversation. Here, every second can be heard.'),
-          n(1, 1, 'sub', 'Token', 'Sub-workflow', 'A separate workflow creates the credentials. All the others share it, so it is maintained in one place.'),
-          n(1, 2, 'clock', 'Preload', 'Daily cron', 'Every night it caches the available doctors, so the first call does not wait.'),
-          n(2, 1, 'code', 'Pick a slot', 'Code · cache', 'Crosses doctors, days and free times, and prepares several options.'),
-          n(3, 1, 'web', 'Book it', 'SOAP · XML', 'Talks to the clinic’s management software in its own language.'),
-          n(4, 0, 'loop', 'Retry', 'Next slot', 'If someone got there first, it tries the next one without the patient noticing.'),
-          n(5, 1, 'phone', 'Answer', 'Respond to Webhook', 'Returns a clear sentence. Errors too: the agent always knows what to say.'),
-        ],
-        edges: [[0, 1], [1, 3], [2, 3, 1], [3, 4], [4, 5], [5, 6], [4, 6]],
         path: [0, 1, 3, 4, 5, 6],
       },
     ],

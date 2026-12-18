@@ -7,7 +7,7 @@ import Flow from './Flow.jsx'
 import Segmented from './Segmented.jsx'
 
 const BASE = import.meta.env.BASE_URL
-const DEMO = `${BASE}demo-bookybot/index.html`
+const DEMO = `${BASE}demo-bookybot/hoy.html`
 const CV = { es: `${BASE}docs/cv-daniel-fernandez-es.pdf`, en: `${BASE}docs/cv-daniel-fernandez-en.pdf` }
 const LINKEDIN = 'https://www.linkedin.com/in/daniel-fern%C3%A1ndez-n%C3%BA%C3%B1ez'
 const GITHUB = 'https://github.com/dani3f3r'
@@ -41,7 +41,7 @@ const Out = ({ href, children, note, className }) => (
 function BookyBot({ t, lang, flow }) {
   const b = t.booky
   const [tab, setTab] = useState(0)
-  const shot = ['llamadas', 'bodega'][tab]
+  const shot = ['llamadas', 'estadisticas'][tab]
   return (
     <article className="feature">
       <header>
@@ -114,6 +114,7 @@ export default function App() {
           <p className="lede">{t.n8n.intro}</p>
           <div className="bar"><Segmented label={t.n8n.pick} options={f.n8n.map((x) => x.name)} value={wf} onChange={setWf} /></div>
           <p className="say">{f.n8n[wf].about}</p>
+          <div className="hard"><h3>{t.n8n.hard}</h3><ul>{f.n8n[wf].hard.map((h) => <li key={h}>{h}</li>)}</ul></div>
           <Flow key={`${lang}${wf}`} flow={f.n8n[wf]} t={t.flow} />
           <h3 className="sub">{t.n8n.rulesTitle}</h3>
           <ul className="rules">{t.n8n.rules.map(([n, d]) => <li key={n}><strong>{n}</strong><p>{d}</p></li>)}</ul>
