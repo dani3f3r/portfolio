@@ -122,16 +122,21 @@ export default function App() {
 
         <section id="work" className="wrap block">
           <h2>{t.work.title}</h2>
+          <p className="lede">{t.work.intro}</p>
           <BookyBot t={t} lang={lang} flow={f.booky} />
-          <div className="cases">
+          <h3 className="sub">{t.work.otherTitle}</h3>
+          <ul className="cases">
             {t.work.items.map((c) => (
-              <article key={c.title}>
-                <header><h3>{c.title}</h3><span className="tag">{c.state}</span></header>
-                <div><h4>{t.work.labels[0]}</h4><p>{c.problem}</p></div>
-                <div><h4>{t.work.labels[1]}</h4><p>{c.built}</p><p className="stack">{c.stack}</p></div>
-              </article>
+              <li key={c.title}>
+                <p className="kind">{c.kind}</p>
+                <h4>{c.title}</h4>
+                <p className="for">{c.for}{c.state && <span className="tag">{c.state}</span>}</p>
+                <p>{c.text}</p>
+                {c.detail && <p className="detail">{c.detail}</p>}
+                <p className="stack">{c.stack}</p>
+              </li>
             ))}
-          </div>
+          </ul>
           <p className="say">{t.work.more}</p>
         </section>
 
