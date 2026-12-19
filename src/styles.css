@@ -167,7 +167,13 @@ h4 { font-size: 1rem; line-height: 1.4; }
 .cases li > p:not(.kind):not(.for) { margin-top: .9rem; color: var(--soft); text-wrap: pretty; }
 .cases .detail { padding-left: .9rem; border-left: 3px solid var(--pale); }
 .cases .stack { margin-top: auto !important; padding-top: 1rem; color: var(--ink) !important; font-weight: 500; font-size: .875rem; }
-.cases + .say { margin-top: 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.chips button { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; background: var(--sunken); color: var(--soft); font-weight: 600; font-size: .9375rem; transition: background .15s, color .15s, transform .3s var(--ease); }
+.chips button:hover { color: var(--ink); }
+.chips button:active { transform: scale(.96); transition-duration: .08s; }
+.chips button[aria-pressed=true] { background: var(--deep); color: #fff; }
+.chips .n { font-size: .8125rem; font-weight: 600; opacity: .7; }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
 
 /* Método */
 .method { margin-top: var(--gap); padding-block: clamp(4rem, 9vw, 7.5rem); background: var(--deep); color: #fff; --soft: var(--soft-deep); }

@@ -38,7 +38,7 @@ const Out = ({ href, children, note, className }) => (
 )
 
 // Un solo proyecto, un solo bloque: las pestañas evitan que ocupe media página
-function BookyBot({ t, lang, flow }) {
+function BookyBot({ t, lang }) {
   const b = t.booky
   const [tab, setTab] = useState(0)
   const shot = ['llamadas', 'estadisticas'][tab]
@@ -64,8 +64,47 @@ function BookyBot({ t, lang, flow }) {
         </>
       )}
       {tab === 2 && <Call c={t.call} lang={lang} />}
-      {tab === 3 && <Flow key={lang} flow={flow} t={t.flow} />}
     </article>
+  )
+}
+
+const FIRST = 6
+// Tarjetas filtrables: en «Todos» se ven las primeras y el resto con «Ver más»
+function Projects({ w }) {
+  const [cat, setCat] = useState('all')
+  const [open, setOpen] = useState(false)
+  const list = cat === 'all' ? w.items : w.items.filter((c) => c.cat === cat)
+  const shown = cat === 'all' && !open ? list.slice(0, FIRST) : list
+  return (
+    <>
+      <div className="chips" role="group" aria-label={w.count}>
+        {w.cats.map(([id, name]) => (
+          <button key={id} type="button" aria-pressed={cat === id} onClick={() => { setCat(id); setOpen(false) }}>
+            {name}{id !== 'all' && <span className="n">{w.items.filter((c) => c.cat === id).length}</span>}
+          </button>
+        ))}
+      </div>
+      <ul className="cases" id="cases">
+        {shown.map((c, i) => (
+          <motion.li key={c.title} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.03 }}>
+            <p className="kind">{c.kind}</p>
+            <h4>{c.title}</h4>
+            <p className="for">{c.for}{c.state && <span className="tag">{c.state}</span>}</p>
+            <p>{c.text}</p>
+            {c.detail && <p className="detail">{c.detail}</p>}
+            <p className="stack">{c.stack}</p>
+          </motion.li>
+        ))}
+      </ul>
+      <div className="more">
+        {cat === 'all' && list.length > FIRST && (
+          <button type="button" className="btn" aria-expanded={open} aria-controls="cases" onClick={() => setOpen(!open)}>
+            {open ? w.less : `${w.more} (${list.length - FIRST})`}
+          </button>
+        )}
+        <p className="quiet">{w.end}</p>
+      </div>
+    </>
   )
 }
 
@@ -123,21 +162,9 @@ export default function App() {
         <section id="work" className="wrap block">
           <h2>{t.work.title}</h2>
           <p className="lede">{t.work.intro}</p>
-          <BookyBot t={t} lang={lang} flow={f.booky} />
+          <BookyBot t={t} lang={lang} />
           <h3 className="sub">{t.work.otherTitle}</h3>
-          <ul className="cases">
-            {t.work.items.map((c) => (
-              <li key={c.title}>
-                <p className="kind">{c.kind}</p>
-                <h4>{c.title}</h4>
-                <p className="for">{c.for}{c.state && <span className="tag">{c.state}</span>}</p>
-                <p>{c.text}</p>
-                {c.detail && <p className="detail">{c.detail}</p>}
-                <p className="stack">{c.stack}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="say">{t.work.more}</p>
+          <Projects w={t.work} />
         </section>
 
         <section id="method" className="method">
