@@ -6,7 +6,7 @@ export default {
     n8n: [
       {
         name: 'Carga de datos',
-        about: 'Una consultora inmobiliaria exporta sus datos a Excel. El flujo los convierte en una base de datos ordenada, con cada cosa en su tabla y relacionada con lo demás.',
+        about: 'Una gestora inmobiliaria exporta sus datos a Excel. El flujo los convierte en una base de datos ordenada, con cada cosa en su tabla y relacionada con lo demás.',
         hard: ['Seis tipos de datos que dependen unos de otros, cargados en el orden correcto.', 'El Excel llega tal como lo exporta su programa: el flujo se encarga de traducirlo.', 'Cada carga queda registrada, para saber qué entró y cuándo.'],
         nodes: [
           n(0, 1, 'clock', 'Inicio', 'Trigger', 'Se lanza cuando hay un Excel nuevo que cargar.'),
@@ -62,7 +62,7 @@ export default {
     n8n: [
       {
         name: 'Data load',
-        about: 'A property consultancy exports its data to Excel. The workflow turns it into an organised database, with everything in its own table and linked to the rest.',
+        about: 'A property manager exports its data to Excel. The workflow turns it into an organised database, with everything in its own table and linked to the rest.',
         hard: ['Six kinds of data that depend on each other, loaded in the right order.', 'The Excel file arrives exactly as their software exports it: the workflow takes care of translating it.', 'Every load is logged, so you know what went in and when.'],
         nodes: [
           n(0, 1, 'clock', 'Start', 'Trigger', 'It runs when there is a new Excel file to load.'),
