@@ -155,6 +155,8 @@ export default function App() {
           <p className="say">{f.n8n[wf].about}</p>
           <div className="hard"><h3>{t.n8n.hard}</h3><ul>{f.n8n[wf].hard.map((h) => <li key={h}>{h}</li>)}</ul></div>
           <Flow key={`${lang}${wf}`} flow={f.n8n[wf]} t={t.flow} />
+          <h3 className="sub">{t.n8n.moreTitle}</h3>
+          <ul className="procs">{t.n8n.moreList.map(([n, d]) => <li key={n}><strong>{n}</strong><p>{d}</p></li>)}</ul>
           <h3 className="sub">{t.n8n.rulesTitle}</h3>
           <ul className="rules">{t.n8n.rules.map(([n, d]) => <li key={n}><strong>{n}</strong><p>{d}</p></li>)}</ul>
         </section>
