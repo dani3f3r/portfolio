@@ -109,7 +109,7 @@ export default function Call({ c, lang }) {
     <div className="call">
       <div className="call-top">
         <div className="dial">
-          <a className="btn primary" href={`tel:${DEMO_TEL}`}>
+          <a className="btn primary" href={`tel:${DEMO_TEL}`} data-goatcounter-click="llamar-a-la-demo">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h2.5c.5 0 .9.3 1 .8l.8 3.2c.1.4 0 .8-.3 1L8.9 9.7a13 13 0 0 0 5.4 5.4l1.7-1.7c.3-.3.7-.4 1-.3l3.2.8c.5.1.8.5.8 1v2.5c0 1.4-1.2 2.6-2.6 2.6C10.5 20 4 13.5 4 5.6 4 4.2 5.2 3 6.6 3z" /></svg>
             {c.dial} {DEMO_TEXT[lang]}
           </a>

@@ -29,12 +29,12 @@ function initialLang() {
 function Phone({ label }) {
   const [open, setOpen] = useState(false)
   return open
-    ? <a className="btn" href={`tel:${PHONE.join('')}`}>{PHONE.join(' ')}</a>
-    : <button type="button" className="btn" onClick={() => setOpen(true)}>{label}</button>
+    ? <a className="btn" href={`tel:${PHONE.join('')}`} data-goatcounter-click="llamar-a-daniel">{PHONE.join(' ')}</a>
+    : <button type="button" className="btn" onClick={() => setOpen(true)} data-goatcounter-click="ver-telefono">{label}</button>
 }
 
-const Out = ({ href, children, note, className }) => (
-  <a href={href} target="_blank" rel="noreferrer" className={className}>{children}<span className="sr"> {note}</span></a>
+const Out = ({ href, children, note, className, track }) => (
+  <a href={href} target="_blank" rel="noreferrer" className={className} data-goatcounter-click={track}>{children}<span className="sr"> {note}</span></a>
 )
 
 // Un solo proyecto, un solo bloque: las pestañas evitan que ocupe media página
@@ -60,7 +60,7 @@ function BookyBot({ t, lang }) {
               </motion.div>
             </AnimatePresence>
           </div>
-          <div className="actions"><Out className="btn primary" href={DEMO} note={t.newTab}>{b.demo}</Out><span className="quiet">{b.demoNote}</span></div>
+          <div className="actions"><Out className="btn primary" href={DEMO} note={t.newTab} track="demo-bookybot">{b.demo}</Out><span className="quiet">{b.demoNote}</span></div>
         </>
       )}
       {tab === 2 && <Call c={t.call} lang={lang} />}
@@ -98,7 +98,7 @@ function Projects({ w }) {
       </ul>
       <div className="more">
         {cat === 'all' && list.length > FIRST && (
-          <button type="button" className="btn" aria-expanded={open} aria-controls="cases" onClick={() => setOpen(!open)}>
+          <button type="button" className="btn" aria-expanded={open} aria-controls="cases" onClick={() => setOpen(!open)} data-goatcounter-click="ver-mas-proyectos">
             {open ? w.less : `${w.more} (${list.length - FIRST})`}
           </button>
         )}
@@ -138,7 +138,7 @@ export default function App() {
             <p className="lede">{t.hero.sub}</p>
             <div className="actions">
               <a className="btn primary" href="#n8n">{t.hero.cta}</a>
-              <a className="btn" href={CV[lang]} download>{t.hero.cv}</a>
+              <a className="btn" href={CV[lang]} download data-goatcounter-click={`cv-${lang}`}>{t.hero.cv}</a>
             </div>
           </div>
           <figure>
@@ -200,15 +200,15 @@ export default function App() {
             <h2>{t.contact.title}</h2>
             <p className="lede">{t.contact.sub}</p>
             <div className="actions">
-              <a className="btn primary" href={`mailto:${EMAIL}`}>{t.contact.email}</a>
+              <a className="btn primary" href={`mailto:${EMAIL}`} data-goatcounter-click="correo">{t.contact.email}</a>
               <Phone label={t.contact.phone} />
             </div>
             <p className="links">
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <Out href={LINKEDIN} note={t.newTab}>LinkedIn</Out>
-              <Out href={GITHUB} note={t.newTab}>GitHub</Out>
-              <a href={CV.es} download>{t.contact.cvEs}</a>
-              <a href={CV.en} download>{t.contact.cvEn}</a>
+              <a href={`mailto:${EMAIL}`} data-goatcounter-click="correo">{EMAIL}</a>
+              <Out href={LINKEDIN} note={t.newTab} track="linkedin">LinkedIn</Out>
+              <Out href={GITHUB} note={t.newTab} track="github">GitHub</Out>
+              <a href={CV.es} download data-goatcounter-click="cv-es">{t.contact.cvEs}</a>
+              <a href={CV.en} download data-goatcounter-click="cv-en">{t.contact.cvEn}</a>
             </p>
             <p className="quiet">{t.contact.github}</p>
           </div>
