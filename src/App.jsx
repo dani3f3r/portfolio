@@ -68,6 +68,29 @@ function BookyBot({ t, lang }) {
   )
 }
 
+// Pestañas del móvil: id, icono (trazo de 24 px)
+const TABS = [
+  ['home', 'M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5'],
+  ['n8n', 'M5 6.5a2.5 2.5 0 1 0 0 .01M19 6.5a2.5 2.5 0 1 0 0 .01M12 17.5a2.5 2.5 0 1 0 0 .01M7.5 6.5h9M6.5 8.6l4.2 6.8M17.5 8.6l-4.2 6.8'],
+  ['work', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+  ['profile', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],
+  ['contact', 'M3 6h18v12H3zM3 7l9 6 9-6'],
+]
+const TAB_ANCHOR = { home: 'top', n8n: 'n8n', work: 'work', profile: 'method', contact: 'contact' }
+const TAB_OF = { top: 'home', home: 'home', n8n: 'n8n', work: 'work', method: 'profile', path: 'profile', profile: 'profile', contact: 'contact' }
+const MOBILE = '(max-width: 46rem)'
+
+function useMobile() {
+  const [m, setM] = useState(() => window.matchMedia(MOBILE).matches)
+  useEffect(() => {
+    const q = window.matchMedia(MOBILE)
+    const on = () => setM(q.matches)
+    q.addEventListener('change', on)
+    return () => q.removeEventListener('change', on)
+  }, [])
+  return m
+}
+
 const FIRST = 6
 // Tarjetas filtrables: en «Todos» se ven las primeras y el resto con «Ver más»
 function Projects({ w }) {
@@ -111,6 +134,15 @@ function Projects({ w }) {
 export default function App() {
   const [lang, setLang] = useState(initialLang)
   const [wf, setWf] = useState(0)
+  const [view, setView] = useState(() => TAB_OF[window.location.hash.slice(1)] || 'home')
+  const mobile = useMobile()
+  // En el móvil cada sección es una pestaña: se cambia de vista y se vuelve arriba
+  const go = (e, id) => {
+    if (!mobile) return
+    e?.preventDefault()
+    setView(TAB_OF[id] || id)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
   const t = content[lang]
   const f = flows[lang]
 
@@ -125,19 +157,19 @@ export default function App() {
       <header className="nav">
         <div className="wrap">
           <a className="brand" href="#top">Daniel Fernández</a>
-          <nav>{t.nav.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}</nav>
+          <nav>{t.nav.map(([id, name]) => <a key={id} href={`#${id}`} onClick={(e) => go(e, id)}>{name}</a>)}</nav>
           <Segmented className="lang" label="Idioma / Language" options={['ES', 'EN']} value={LANGS.indexOf(lang)} onChange={pick} />
         </div>
       </header>
 
-      <main id="top">
-        <section className="hero wrap">
+      <main id="top" data-view={view}>
+        <section className="hero wrap" data-tab="home">
           <div>
             <p className="role">{t.hero.role}</p>
             <h1><span>{t.hero.title[0]}</span> {t.hero.title[1]}</h1>
             <p className="lede">{t.hero.sub}</p>
             <div className="actions">
-              <a className="btn primary" href="#n8n">{t.hero.cta}</a>
+              <a className="btn primary" href="#n8n" onClick={(e) => go(e, 'n8n')}>{t.hero.cta}</a>
               <a className="btn" href={CV[lang]} download data-goatcounter-click={`cv-${lang}`}>{t.hero.cv}</a>
             </div>
           </div>
@@ -147,7 +179,7 @@ export default function App() {
           </figure>
         </section>
 
-        <section id="n8n" className="wrap block">
+        <section id="n8n" className="wrap block" data-tab="n8n">
           <p className="role">n8n</p>
           <h2>{t.n8n.title}</h2>
           <p className="lede">{t.n8n.intro}</p>
@@ -161,7 +193,7 @@ export default function App() {
           <ul className="rules">{t.n8n.rules.map(([n, d]) => <li key={n}><strong>{n}</strong><p>{d}</p></li>)}</ul>
         </section>
 
-        <section id="work" className="wrap block">
+        <section id="work" className="wrap block" data-tab="work">
           <h2>{t.work.title}</h2>
           <p className="lede">{t.work.intro}</p>
           <BookyBot t={t} lang={lang} />
@@ -169,7 +201,7 @@ export default function App() {
           <Projects w={t.work} />
         </section>
 
-        <section id="method" className="method">
+        <section id="method" className="method" data-tab="profile">
           <div className="wrap">
             <h2>{t.method.title}</h2>
             <p className="lede">{t.method.intro}</p>
@@ -181,7 +213,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="path" className="wrap block">
+        <section id="path" className="wrap block" data-tab="profile">
           <h2>{t.path.title}</h2>
           <p className="lede">{t.path.text}</p>
           <div className="about">
@@ -195,7 +227,7 @@ export default function App() {
           <dl className="skills">{t.path.skills.map(([n, d]) => <div key={n}><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
         </section>
 
-        <section id="contact" className="contact">
+        <section id="contact" className="contact" data-tab="contact">
           <div className="wrap">
             <h2>{t.contact.title}</h2>
             <p className="lede">{t.contact.sub}</p>
@@ -214,6 +246,14 @@ export default function App() {
           </div>
         </section>
       </main>
+      <nav className="tabbar" aria-label={t.tabs.label}>
+        {TABS.map(([id, icon], i) => (
+          <a key={id} href={`#${TAB_ANCHOR[id]}`} aria-current={view === id ? 'page' : undefined} onClick={(e) => go(e, id)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+            <span>{t.tabs.items[i]}</span>
+          </a>
+        ))}
+      </nav>
     </MotionConfig>
   )
 }

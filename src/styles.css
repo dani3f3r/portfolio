@@ -265,3 +265,26 @@ h4 { font-size: 1rem; line-height: 1.4; }
 }
 @media (prefers-reduced-transparency: reduce) { .nav { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-contrast: more) { :root { --soft: var(--ink); --line: var(--soft); } .nav { background: #fff; border-bottom: 1px solid var(--ink); } }
+
+/* Móvil como app: una sección por pestaña y barra inferior */
+.tabbar { display: none; }
+@media (max-width: 46rem) {
+  body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+  .nav nav { display: none; }
+  main[data-view] > [data-tab] { display: none; }
+  main[data-view="home"] > [data-tab="home"], main[data-view="n8n"] > [data-tab="n8n"], main[data-view="work"] > [data-tab="work"],
+  main[data-view="profile"] > [data-tab="profile"], main[data-view="contact"] > [data-tab="contact"] { display: block; animation: aparece .28s var(--ease); }
+  main[data-view] > .block { margin-top: 1.75rem; }
+  main[data-view="profile"] > .method { margin-top: 0; padding-block: 2.5rem 3rem; }
+  main[data-view="profile"] > #path { margin-top: 2.5rem; }
+  main[data-view="contact"] > .contact { margin-top: 0; padding-block: 2.5rem 3rem; min-height: calc(100svh - 3.75rem - 4.5rem - env(safe-area-inset-bottom, 0px)); }
+  main[data-view] > .hero { padding-bottom: 1.5rem; }
+  .tabbar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: .35rem .4rem calc(.35rem + env(safe-area-inset-bottom, 0px)); background: rgb(255 255 255 / .92); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 -1px 0 var(--line); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: .2rem; min-height: 3.5rem; justify-content: center; border-radius: 14px; color: var(--soft); text-decoration: none; font-size: .75rem; font-weight: 600; transition: color .15s, background .15s, transform .3s var(--ease); }
+  .tabbar a:active { transform: scale(.94); transition-duration: .08s; }
+  .tabbar svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a[aria-current=page] { color: var(--deep); background: var(--cool); }
+}
+@keyframes aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { main[data-view] > [data-tab] { animation: none !important; } }
+@media (prefers-reduced-transparency: reduce) { .tabbar { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }

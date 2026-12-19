@@ -1,5 +1,6 @@
 // Textos de la página. Las llamadas están en calls.js y los esquemas en flows.js.
 const es = {
+  tabs: { label: 'Secciones', items: ['Inicio', 'n8n', 'Proyectos', 'Perfil', 'Contacto'] },
   nav: [['n8n', 'Automatización'], ['work', 'Proyectos'], ['method', 'Cómo trabajo'], ['path', 'Sobre mí'], ['contact', 'Contacto']],
   hero: {
     role: 'Full-Stack AI Engineer',
@@ -146,6 +147,7 @@ const es = {
 }
 
 const en = {
+  tabs: { label: 'Sections', items: ['Home', 'n8n', 'Projects', 'Profile', 'Contact'] },
   nav: [['n8n', 'Automation'], ['work', 'Projects'], ['method', 'How I work'], ['path', 'About'], ['contact', 'Contact']],
   hero: {
     role: 'Full-Stack AI Engineer',
